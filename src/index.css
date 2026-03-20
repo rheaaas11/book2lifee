@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+:root {
+  --bg: #0D0A08;
+  --ink: #ffffff;
+  --accent: #F97316;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cinematic-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.15) 0%, transparent 70%);
+}
+
+.text-glow {
+  text-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Book Animation Styles */
+.book-container {
+  perspective: 1200px;
+  transform: rotateX(10deg);
+  width: 200px;
+  height: 260px;
+  margin: 0 auto;
+  position: relative;
+  filter: drop-shadow(0 40px 60px rgba(0,0,0,0.8));
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(to right, #330000, #5C1A1A, #330000);
+  border-radius: 4px 0 0 4px;
+  z-index: 1;
+}
+
+.book-pages-stack {
+  position: absolute;
+  right: 0;
+  width: 10px;
+  height: 96%;
+  top: 2%;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page-edge {
+  height: 100%;
+  background: #F0E0C0;
+  border-left: 1px solid #EDD9B0;
+  margin-bottom: 2px;
+}
+
+.book-cover {
+  position: absolute;
+  left: 20px;
+  width: 180px;
+  height: 100%;
+  background-color: #5C1A1A;
+  border-radius: 0 4px 4px 0;
+  z-index: 3;
+  transform-origin: left center;
+  transition: transform 0.6s ease;
+  box-shadow: inset 0 0 0 3px rgba(212,175,55,0.4), inset 0 0 0 6px rgba(212,175,55,0.15);
+}
+.book-container:hover .book-cover {
+  transform: rotateY(-120deg);
+}
+
+.book-inner {
+  position: absolute;
+  left: 20px;
+  width: 180px;
+  height: 100%;
+  z-index: 2;
+  border-radius: 0 4px 4px 0;
+  background: 
+  linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%, rgba(0,0,0,0.03) 100%);
+  background-color: #F5E6C8;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+}
+
+.book-page-text {
+  overflow: hidden;
+  word-wrap: break-word;
+  max-width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: #333;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.passage {
+  opacity: 0;
+  animation: typing 12s infinite;
+}
+
+@keyframes typing {
+  0%, 10% { opacity: 0; }
+  20%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.book-glow {
+  position: absolute;
+  bottom: -20px;
+  left: 10%;
+  width: 80%;
+  height: 20px;
+  background: radial-gradient(ellipse at center, #F97316 0%, transparent 70%);
+  filter: blur(20px);
+  opacity: 0.6;
+  z-index: 0;
+}
+

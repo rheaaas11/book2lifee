@@ -1,0 +1,5 @@
+{
+  "name": "Book2Lifetest",
+  "description": "AI Cinematic Director that converts book passages into short cinematic film concepts.",
+  "requestFramePermissions": []
+}
